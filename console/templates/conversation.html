@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Conversation {{ conversation_id }}{% endblock %}
+{% block content %}
+<h2>Conversation {{ conversation_id }}</h2>
+
+<h3>Transcript</h3>
+<div class="transcript">
+{% for m in messages %}
+  <div class="msg msg-{{ m.role }}">
+    <div class="role">{{ m.role }} <span class="muted">({{ m.channel }} · {{ m.created_at }})</span></div>
+    <div class="content">{{ m.content }}</div>
+  </div>
+{% endfor %}
+</div>
+
+<h3>Audit trail</h3>
+<table class="audit">
+<thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Args (redacted)</th><th>Result</th><th>OK?</th></tr></thead>
+<tbody>
+{% for a in audits %}
+<tr class="{{ 'ok' if a.success else 'fail' }}">
+  <td>{{ a.ts }}</td>
+  <td>{{ a.actor }}</td>
+  <td>{{ a.action }}</td>
+  <td><code>{{ a.args_json }}</code></td>
+  <td><code>{{ a.result_json }}</code></td>
+  <td>{{ 'yes' if a.success else 'no' }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

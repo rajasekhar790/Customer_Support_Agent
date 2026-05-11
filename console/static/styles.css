@@ -1,0 +1,21 @@
+:root { color-scheme: light dark; }
+body { font: 14px/1.5 -apple-system, system-ui, sans-serif; margin: 0; }
+header { padding: 1rem 1.5rem; background: #1f2937; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+header h1 { font-size: 1.1rem; margin: 0; }
+header a { color: #fff; text-decoration: none; }
+main { padding: 1.5rem; max-width: 960px; margin: 0 auto; }
+.muted { color: #888; font-size: 0.85em; }
+.card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+pre { background: #f4f4f5; padding: 0.5rem; border-radius: 4px; overflow-x: auto; }
+button { padding: 0.4rem 0.9rem; margin-right: 0.4rem; cursor: pointer; }
+.result { font-family: monospace; font-size: 0.85em; white-space: pre-wrap; margin-top: 0.5rem; color: #333; }
+.transcript .msg { padding: 0.5rem 0.75rem; border-radius: 6px; margin-bottom: 0.4rem; }
+.msg-user { background: #eef2ff; }
+.msg-assistant { background: #ecfdf5; }
+.role { font-weight: 600; font-size: 0.85em; margin-bottom: 0.25rem; }
+.content { white-space: pre-wrap; }
+table.audit { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+table.audit th, table.audit td { border: 1px solid #ddd; padding: 0.35rem 0.5rem; vertical-align: top; }
+table.audit tr.fail td { background: #fef2f2; }
+label { display: inline-block; margin-right: 0.6rem; }
+input { padding: 0.3rem; }

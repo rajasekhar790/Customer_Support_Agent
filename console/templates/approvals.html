@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Pending approvals{% endblock %}
+{% block content %}
+<h2>Pending approvals ({{ approvals|length }})</h2>
+
+{% if not approvals %}
+<p class="muted">No approvals waiting. Nice.</p>
+{% endif %}
+
+{% for a in approvals %}
+<section class="card">
+  <h3>{{ a.tool_name }} <span class="muted">#{{ a.id }}</span></h3>
+  <p><strong>Conversation:</strong>
+    <a href="/console/conversations/{{ a.conversation_id }}">{{ a.conversation_id }}</a></p>
+  <p><strong>Rationale:</strong> {{ a.rationale }}</p>
+  <pre>{{ a.args_json }}</pre>
+  <form onsubmit="return decide(event, {{ a.id }}, 'approve')">
+    <label>Reviewer ID <input name="reviewer_id" value="reviewer_1" required /></label>
+    <label>Note <input name="reviewer_note" /></label>
+    <button type="submit">Approve</button>
+    <button type="button" onclick="decide(event, {{ a.id }}, 'reject')">Reject</button>
+  </form>
+  <div id="result-{{ a.id }}" class="result"></div>
+</section>
+{% endfor %}
+
+<script>
+async function decide(ev, id, action) {
+  ev.preventDefault();
+  const form = ev.target.closest('section').querySelector('form');
+  const data = Object.fromEntries(new FormData(form));
+  const res = await fetch(`/approvals/${id}/${action}`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data),
+  });
+  const json = await res.json();
+  document.getElementById('result-' + id).textContent = JSON.stringify(json, null, 2);
+}
+</script>
+{% endblock %}
